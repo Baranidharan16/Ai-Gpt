@@ -1,0 +1,1473 @@
+< !DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>AdGen AI — Marketing Intelligence</title><link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" /><style>*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+:root {
+    --bg: #05070f;
+    --s1: #0a0d1a;
+    --s2: #0f1424;
+    --s3: #151b30;
+    --border: #1c2440;
+    --border2: #252f50;
+    --a1: #00d4ff;
+    --a2: #7c3aff;
+    --a3: #ff3a6e;
+    --a4: #00ff88;
+    --text: #dde4f0;
+    --muted: #5a6480;
+    --muted2: #8a94b0;
+    --r: 12px;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cabinet Grotesk', sans-serif
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+}
+
+/* ── LAYOUT ── */
+.app {
+    display: flex;
+    height: 100vh;
+    position: relative;
+    z-index: 1
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--s1);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--a2), var(--a1));
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.logo-badge span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 1px
+}
+
+.logo-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff
+}
+
+.logo-title em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--a1), var(--a2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent
+}
+
+.logo-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace
+}
+
+.sidebar-section {
+    padding: 16px 14px 8px;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin: 2px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--muted2);
+    transition: all .2s;
+    border: 1px solid transparent;
+}
+
+.sidebar-item:hover {
+    background: var(--s2);
+    color: var(--text);
+    border-color: var(--border)
+}
+
+.sidebar-item.active {
+    background: var(--s2);
+    color: var(--a1);
+    border-color: var(--border2)
+}
+
+.sidebar-item .icon {
+    font-size: 16px;
+    width: 20px;
+    text-align: center
+}
+
+.sidebar-item .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-left: auto;
+    flex-shrink: 0
+}
+
+.dot.green {
+    background: #00ff88;
+    box-shadow: 0 0 6px #00ff8888
+}
+
+.dot.yellow {
+    background: #ffd700;
+    box-shadow: 0 0 6px #ffd70088
+}
+
+.dot.red {
+    background: #ff3a6e;
+    box-shadow: 0 0 6px #ff3a6e88
+}
+
+.sidebar-stats {
+    margin: auto 0 0;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+}
+
+.stat-card {
+    background: var(--s2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+}
+
+.stat-val {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--a1)
+}
+
+.stat-lbl {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px
+}
+
+/* ── MAIN ── */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0
+}
+
+/* ── TOPBAR ── */
+.topbar {
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: var(--s1);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.model-selector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--s2);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--a1);
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.model-selector:hover {
+    border-color: var(--a1)
+}
+
+.model-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--a4);
+    box-shadow: 0 0 8px var(--a4);
+    animation: pulse 2s infinite
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: .5
+    }
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.topbar-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted2);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-family: 'Cabinet Grotesk', sans-serif;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.topbar-btn:hover {
+    border-color: var(--border2);
+    color: var(--text)
+}
+
+.topbar-btn.primary {
+    background: linear-gradient(135deg, var(--a2), var(--a1));
+    border-color: transparent;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ── CONTENT AREA ── */
+.content {
+    flex: 1;
+    display: flex;
+    overflow: hidden
+}
+
+/* ── CHAT PANEL ── */
+.chat-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.messages::-webkit-scrollbar {
+    width: 4px
+}
+
+.messages::-webkit-scrollbar-thumb {
+    background: var(--border2);
+    border-radius: 4px
+}
+
+.msg {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    animation: fadeUp .3s ease
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+.msg.user {
+    flex-direction: row-reverse
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.avatar.ai {
+    background: linear-gradient(135deg, var(--a2), var(--a1));
+    color: #fff;
+    font-family: 'Clash Display', sans-serif;
+    font-size: 13px;
+}
+
+.avatar.user {
+    background: var(--s3);
+    color: var(--muted2);
+    font-size: 13px;
+    border: 1px solid var(--border2)
+}
+
+.bubble {
+    max-width: 680px;
+    padding: 14px 18px;
+    border-radius: var(--r);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.bubble.ai {
+    background: var(--s2);
+    border: 1px solid var(--border);
+    border-top-left-radius: 4px;
+}
+
+.bubble.user {
+    background: var(--s3);
+    border: 1px solid var(--border2);
+    border-top-right-radius: 4px;
+    font-size: 13.5px;
+}
+
+/* ── BUBBLE CONTENT STYLES ── */
+.bubble h2 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--a1), var(--a2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 0 12px;
+}
+
+.bubble h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 16px 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.bubble p {
+    color: var(--text);
+    margin: 6px 0
+}
+
+.bubble strong {
+    color: var(--a1);
+    font-weight: 600
+}
+
+.bubble em {
+    color: var(--muted2);
+    font-style: normal
+}
+
+.bubble ul,
+.bubble ol {
+    margin: 8px 0 8px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px
+}
+
+.bubble li {
+    color: var(--text);
+    font-size: 13.5px
+}
+
+.bubble hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 14px 0
+}
+
+/* KV rows */
+.kv {
+    display: flex;
+    gap: 8px;
+    margin: 5px 0;
+    flex-wrap: wrap;
+    align-items: baseline
+}
+
+.kv-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--a1);
+    white-space: nowrap;
+}
+
+.kv-val {
+    font-size: 13.5px;
+    color: var(--text)
+}
+
+/* Score bars */
+.score-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0
+}
+
+.score-label {
+    font-size: 12px;
+    color: var(--muted2);
+    width: 130px;
+    flex-shrink: 0
+}
+
+.score-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--s3);
+    border-radius: 4px;
+    overflow: hidden
+}
+
+.score-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width .8s cubic-bezier(.4, 0, .2, 1)
+}
+
+.score-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    width: 28px;
+    text-align: right
+}
+
+/* Chips */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0
+}
+
+.chip {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    border: 1px solid var(--border2);
+    color: var(--muted2);
+    background: var(--s3);
+}
+
+.chip.hot {
+    border-color: var(--a3);
+    color: var(--a3)
+}
+
+.chip.cool {
+    border-color: var(--a1);
+    color: var(--a1)
+}
+
+.chip.green {
+    border-color: var(--a4);
+    color: var(--a4)
+}
+
+/* Ad preview card */
+.ad-preview {
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: var(--r);
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.ad-preview-header {
+    padding: 10px 14px;
+    background: var(--s3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ad-preview-platform {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px
+}
+
+.ad-preview-body {
+    padding: 16px
+}
+
+.ad-headline {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.ad-sub {
+    font-size: 13px;
+    color: var(--muted2);
+    margin-bottom: 12px;
+    line-height: 1.6
+}
+
+.ad-cta {
+    display: inline-block;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--a2), var(--a1));
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.ad-visual {
+    height: 80px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    border: 1px dashed var(--border2);
+    background: linear-gradient(135deg, var(--s3), var(--s2));
+}
+
+/* Typing */
+.typing-dots {
+    display: flex;
+    gap: 5px;
+    padding: 4px 0
+}
+
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--a1);
+    opacity: .4;
+    animation: blink 1.4s infinite;
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: .2s
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: .4s
+}
+
+@keyframes blink {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(.8);
+        opacity: .3
+    }
+
+    40% {
+        transform: scale(1);
+        opacity: 1
+    }
+}
+
+/* ── QUICK PROMPTS ── */
+.quick-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.quick-bar::-webkit-scrollbar {
+    height: 0
+}
+
+.quick-pill {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    border: 1px solid var(--border2);
+    color: var(--muted2);
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Cabinet Grotesk', sans-serif;
+    transition: all .2s;
+    white-space: nowrap;
+}
+
+.quick-pill:hover {
+    border-color: var(--a1);
+    color: var(--a1);
+    background: rgba(0, 212, 255, .05)
+}
+
+/* ── INPUT ── */
+.input-bar {
+    padding: 14px 20px 18px;
+    background: var(--s1);
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+#chatInput {
+    flex: 1;
+    background: var(--s2);
+    border: 1px solid var(--border2);
+    border-radius: var(--r);
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Cabinet Grotesk', sans-serif;
+    font-size: 14px;
+    resize: none;
+    outline: none;
+    min-height: 48px;
+    max-height: 140px;
+    line-height: 1.6;
+    transition: border .2s;
+}
+
+#chatInput:focus {
+    border-color: var(--a1)
+}
+
+#chatInput::placeholder {
+    color: var(--muted)
+}
+
+.send-btn {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--a2), var(--a1));
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .15s, opacity .15s;
+}
+
+.send-btn:hover {
+    transform: scale(1.06)
+}
+
+.send-btn:active {
+    transform: scale(.94)
+}
+
+.send-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed
+}
+
+/* ── VIZ PANEL ── */
+.viz-panel {
+    width: 340px;
+    flex-shrink: 0;
+    background: var(--s1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.viz-header {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.viz-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px
+}
+
+.viz-content::-webkit-scrollbar {
+    width: 3px
+}
+
+.viz-content::-webkit-scrollbar-thumb {
+    background: var(--border2);
+    border-radius: 3px
+}
+
+.viz-card {
+    background: var(--s2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 16px;
+}
+
+.viz-card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.viz-live {
+    font-size: 9px;
+    color: var(--a4);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.viz-live::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--a4);
+    box-shadow: 0 0 6px var(--a4);
+    animation: pulse 2s infinite;
+}
+
+/* Donut chart */
+.donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px
+}
+
+.donut-svg {
+    flex-shrink: 0
+}
+
+.donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text)
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0
+}
+
+.legend-val {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted2)
+}
+
+/* Bar chart */
+.bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.bar-item {}
+
+.bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted2);
+    margin-bottom: 4px
+}
+
+.bar-track {
+    height: 8px;
+    background: var(--s3);
+    border-radius: 4px;
+    overflow: hidden
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s cubic-bezier(.4, 0, .2, 1)
+}
+
+/* Funnel */
+.funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px
+}
+
+.funnel-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--s3);
+    border: 1px solid var(--border);
+}
+
+.funnel-label {
+    font-size: 12px;
+    color: var(--muted2);
+    flex: 1
+}
+
+.funnel-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text)
+}
+
+.funnel-pct {
+    font-size: 10px;
+    color: var(--muted);
+    width: 32px;
+    text-align: right
+}
+
+/* Trend line (CSS-only sparkline) */
+.sparkline-wrap {
+    height: 60px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding-top: 8px
+}
+
+.spark-bar {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+    min-height: 4px;
+    background: linear-gradient(180deg, var(--a1), var(--a2));
+    opacity: .7;
+    transition: opacity .2s;
+}
+
+.spark-bar:hover {
+    opacity: 1
+}
+
+/* Metric row */
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border)
+}
+
+.metric-row:last-child {
+    border: none
+}
+
+.metric-name {
+    font-size: 12px;
+    color: var(--muted2)
+}
+
+.metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px
+}
+
+.metric-value.up {
+    color: var(--a4)
+}
+
+.metric-value.down {
+    color: var(--a3)
+}
+
+.metric-value.neutral {
+    color: var(--text)
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px) {
+    .viz-panel {
+        display: none
+    }
+}
+
+@media(max-width:780px) {
+    .sidebar {
+        display: none
+    }
+}
+
+</style></head><body><div class="app">< !-- SIDEBAR --><div class="sidebar"><div class="sidebar-logo"><div class="logo-badge"><span>AI · v2.0</span></div><div class="logo-title">AdGen <em>AI</em></div><div class="logo-sub">Marketing Intelligence</div></div><div class="sidebar-section">Campaigns</div><div class="sidebar-item active" onclick="setContext('general')"><span class="icon">⚡</span>General Advisor <span class="dot green"></span></div><div class="sidebar-item" onclick="setContext('instagram')"><span class="icon">📸</span>Instagram Ads <span class="dot green"></span></div><div class="sidebar-item" onclick="setContext('facebook')"><span class="icon">👥</span>Facebook Ads <span class="dot yellow"></span></div><div class="sidebar-item" onclick="setContext('linkedin')"><span class="icon">💼</span>LinkedIn Ads <span class="dot green"></span></div><div class="sidebar-item" onclick="setContext('google')"><span class="icon">🔍</span>Google Ads <span class="dot yellow"></span></div><div class="sidebar-section">Tools</div><div class="sidebar-item" onclick="quickAction('Generate a complete ad creative for me')"><span class="icon">✨</span>Ad Generator </div><div class="sidebar-item" onclick="quickAction('Give me a performance audit checklist for my ads')"><span class="icon">📊</span>Performance Audit </div><div class="sidebar-item" onclick="quickAction('What are the top ad trends for 2025?')"><span class="icon">🔮</span>Trend Forecaster </div><div class="sidebar-item" onclick="quickAction('Help me write a high-converting CTA')"><span class="icon">🎯</span>CTA Optimizer </div><div class="sidebar-stats"><div class="sidebar-section" style="padding:0 0 10px">Live Metrics</div><div class="stat-grid"><div class="stat-card"><div class="stat-val" id="s1">2.4%</div><div class="stat-lbl">CTR Avg</div></div><div class="stat-card"><div class="stat-val" id="s2">$1.8</div><div class="stat-lbl">CPC Avg</div></div><div class="stat-card"><div class="stat-val" id="s3">4.2x</div><div class="stat-lbl">ROAS Avg</div></div><div class="stat-card"><div class="stat-val" id="s4">68%</div><div class="stat-lbl">Quality</div></div></div></div></div>< !-- MAIN --><div class="main"><div class="topbar"><div class="topbar-left"><div class="model-selector"><div class="model-dot"></div><span>AdGen AI 2.0 · Marketing Engine</span><span>▾</span></div></div><div class="topbar-right"><button class="topbar-btn" onclick="clearChat()">Clear Chat</button><button class="topbar-btn primary" onclick="quickAction('Generate a complete ad creative with headline, copy, CTA and performance prediction')">✦ Generate Ad</button></div></div><div class="content"><div class="chat-panel"><div class="messages" id="messages">< !-- Welcome message --><div class="msg"><div class="avatar ai">AG</div><div class="bubble ai" id="welcome"></div></div></div><div class="quick-bar" id="quickBar"><button class="quick-pill" onclick="quickAction('How do I write a high-converting headline?')">💡 Headline Tips</button><button class="quick-pill" onclick="quickAction('What is the ideal ad budget for a startup?')">💰 Budget Advice</button><button class="quick-pill" onclick="quickAction('Generate an urgency-based ad for a SaaS product')">⚡ Urgency Ad</button><button class="quick-pill" onclick="quickAction('What are the best ad formats for Instagram in 2025?')">📸 Instagram 2025</button><button class="quick-pill" onclick="quickAction('Explain retargeting strategy for ecommerce')">🎯 Retargeting</button><button class="quick-pill" onclick="quickAction('How do I reduce my Facebook ad CPM?')">📉 Lower CPM</button><button class="quick-pill" onclick="quickAction('Predict ad trends for Q3 2025')">🔮 Predict Trends</button><button class="quick-pill" onclick="quickAction('Write a LinkedIn ad for a B2B SaaS tool')">💼 LinkedIn Ad</button></div><div class="input-bar"><textarea id="chatInput" placeholder="Ask anything about ads, campaigns, strategy, creatives..." rows="1"></textarea><button class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button></div></div>< !-- VIZ PANEL --><div class="viz-panel"><div class="viz-header"><span>📊</span>Live Intelligence <span class="viz-live">LIVE</span></div><div class="viz-content">< !-- Platform performance donut --><div class="viz-card"><div class="viz-card-title">Platform Performance <span class="viz-live">LIVE</span></div><div class="donut-wrap"><svg class="donut-svg" width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="35" fill="none" stroke="#151b30" stroke-width="12" /><circle cx="45" cy="45" r="35" fill="none" stroke="#00d4ff" stroke-width="12"
+stroke-dasharray="88 132" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 45 45)" /><circle cx="45" cy="45" r="35" fill="none" stroke="#7c3aff" stroke-width="12"
+stroke-dasharray="55 165" stroke-dashoffset="-88" stroke-linecap="round" transform="rotate(-90 45 45)" /><circle cx="45" cy="45" r="35" fill="none" stroke="#ff3a6e" stroke-width="12"
+stroke-dasharray="44 176" stroke-dashoffset="-143" stroke-linecap="round" transform="rotate(-90 45 45)" /><text x="45" y="49" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#dde4f0">Ad Mix</text></svg><div class="donut-legend"><div class="legend-item"><div class="legend-dot" style="background:#00d4ff"></div>Instagram<span class="legend-val">40%</span></div><div class="legend-item"><div class="legend-dot" style="background:#7c3aff"></div>Facebook<span class="legend-val">25%</span></div><div class="legend-item"><div class="legend-dot" style="background:#ff3a6e"></div>LinkedIn<span class="legend-val">20%</span></div><div class="legend-item"><div class="legend-dot" style="background:#00ff88"></div>Google<span class="legend-val">15%</span></div></div></div></div>< !-- CTR by format --><div class="viz-card"><div class="viz-card-title">CTR by Format</div><div class="bar-chart"><div class="bar-item"><div class="bar-meta"><span>Video Ads</span><span>4.8%</span></div><div class="bar-track"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,#00d4ff,#7c3aff)"></div></div></div><div class="bar-item"><div class="bar-meta"><span>Carousel</span><span>3.6%</span></div><div class="bar-track"><div class="bar-fill" style="width:60%;background:linear-gradient(90deg,#7c3aff,#ff3a6e)"></div></div></div><div class="bar-item"><div class="bar-meta"><span>Static Image</span><span>2.1%</span></div><div class="bar-track"><div class="bar-fill" style="width:35%;background:linear-gradient(90deg,#ff3a6e,#ffd700)"></div></div></div><div class="bar-item"><div class="bar-meta"><span>Story Ads</span><span>5.2%</span></div><div class="bar-track"><div class="bar-fill" style="width:87%;background:linear-gradient(90deg,#00ff88,#00d4ff)"></div></div></div></div></div>< !-- Conversion Funnel --><div class="viz-card"><div class="viz-card-title">Conversion Funnel</div><div class="funnel"><div class="funnel-step"><span style="color:#00d4ff;font-size:14px">👁</span><span class="funnel-label">Impressions</span><span class="funnel-val">100K</span><span class="funnel-pct">100%</span></div><div class="funnel-step"><span style="color:#7c3aff;font-size:14px">👆</span><span class="funnel-label">Clicks</span><span class="funnel-val">2,
+400</span><span class="funnel-pct">2.4%</span></div><div class="funnel-step"><span style="color:#ff3a6e;font-size:14px">📋</span><span class="funnel-label">Leads</span><span class="funnel-val">312</span><span class="funnel-pct">13%</span></div><div class="funnel-step"><span style="color:#00ff88;font-size:14px">💰</span><span class="funnel-label">Conversions</span><span class="funnel-val">47</span><span class="funnel-pct">15%</span></div></div></div>< !-- Weekly Trend --><div class="viz-card"><div class="viz-card-title">Weekly ROAS Trend</div><div class="sparkline-wrap"><div class="spark-bar" style="height:40%"></div><div class="spark-bar" style="height:55%"></div><div class="spark-bar" style="height:45%"></div><div class="spark-bar" style="height:70%"></div><div class="spark-bar" style="height:60%"></div><div class="spark-bar" style="height:85%"></div><div class="spark-bar" style="height:75%"></div><div class="spark-bar" style="height:90%"></div><div class="spark-bar" style="height:80%"></div><div class="spark-bar" style="height:95%"></div><div class="spark-bar" style="height:88%"></div><div class="spark-bar" style="height:100%"></div></div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:6px;font-family:'JetBrains Mono',monospace"><span>W1</span><span>W4</span><span>W8</span><span>W12</span></div></div>< !-- Key Metrics --><div class="viz-card"><div class="viz-card-title">Industry Benchmarks</div><div class="metric-row"><span class="metric-name">Avg CTR (Meta)</span><span class="metric-value up">1.9%</span></div><div class="metric-row"><span class="metric-name">Avg CPC (Google)</span><span class="metric-value neutral">$2.41</span></div><div class="metric-row"><span class="metric-name">Avg Conv. Rate</span><span class="metric-value up">3.8%</span></div><div class="metric-row"><span class="metric-name">Avg ROAS</span><span class="metric-value up">4.1x</span></div><div class="metric-row"><span class="metric-name">Story CTR</span><span class="metric-value up">5.2%</span></div><div class="metric-row"><span class="metric-name">Video VTR</span><span class="metric-value neutral">42%</span></div></div></div></div></div></div></div><script> // ─── KNOWLEDGE BASE ───────────────────────────────────────────────────────────
+
+const KB= {
+    general: {
+
+        keywords: ['what is',
+        'how does',
+        'explain',
+        'difference',
+        'best practice',
+        'help',
+        'advice',
+        'guide',
+        'tips',
+        'basics'],
+        responses: {
+            'headline': {
+                text: `## ✦ Writing High-Converting Headlines A great ad headline is your **most valuable real estate** — 80% of people read the headline,
+                only 20% read the rest. ### The 3 Pillars of a Powerful Headline **1. Clarity over Cleverness** — The reader should instantly know what you offer. Confusion=scroll past. **2. Benefit-First Language** — Lead with what they *gain*,
+                not what you *do*. - ❌ "Advanced Cloud-Based Project Management Software"
+                - ✅ "Ship Projects 3x Faster — Without the Chaos"
+
+                **3. Emotion+Logic** — Hit the heart first,
+                justify with facts. ### Power Headline Formulas`,
+                chips: ['Curiosity Gap',
+                'Urgency',
+                'Social Proof',
+                'Pain Point',
+                'Number-Led'],
+                scores: [ {
+                    label: 'Emotional Pull', val: 9, color: '#00d4ff'
+                }
+
+                ,
+                {
+                label: 'Clarity', val: 8, color: '#7c3aff'
+            }
+
+            ,
+            {
+            label: 'Action Drive', val: 9, color: '#00ff88'
+        }
+
+        ],
+        extra: `### 5 Proven Formulas 1. **[Number] [Result] in [Timeframe]** → "10x Your Sales in 30 Days"
+        2. **The Secret to [Desired Outcome]** → "The Secret to $10K Months"
+        3. **How [Audience] Gets [Result] Without [Pain]** → "How Founders Close Deals Without Cold Calls"
+        4. **Warning: [Fear]** → "Warning: Your Ad Budget Is Being Wasted"
+        5. **Finally,
+        [Desire]** → "Finally, Ads That Actually Convert" `
+    }
+
+    ,
+    'budget': {
+        text: `## 💰 Ad Budget Strategy Guide There's no universal "right" budget — but there IS a framework to find yours.
+
+
+        ### The 3-Phase Budget Model`,
+        chips: ['Testing Phase',
+        'Scaling Phase',
+        'Optimization Phase'],
+        scores: [ {
+            label: 'Testing Budget', val: 7, color: '#ff3a6e'
+        }
+
+        ,
+        {
+        label: 'Scale Readiness', val: 6, color: '#ffd700'
+    }
+
+    ,
+    {
+    label: 'ROI Potential', val: 9, color: '#00ff88'
+}
+
+],
+extra: `### Phase Breakdown **Phase 1 — Testing ($300–$1, 000/mo)** - Run 3–5 ad variations simultaneously - Test 2 audiences per variation - Kill underperformers after 7 days **Phase 2 — Scaling ($1K–$10K/mo)** - Double spend on top 2 performers every 3 days - Expand to lookalike audiences - Introduce retargeting (20% of budget) **Phase 3 — Optimization ($10K+/mo)** - 70% proven campaigns / 20% testing / 10% retargeting - Introduce multiple creative formats - Weekly performance audits **Golden Rule:** Never scale a campaign with ROAS < 2.0x`
+}
+
+,
+'ctr': {
+
+    text: `## 📈 CTR Optimization: The Complete Playbook **Average CTRs by Platform:**`,
+    chips: ['Meta 1.9%',
+    'Google 5%',
+    'LinkedIn 0.4%',
+    'TikTok 2.8%',
+    'YouTube 0.8%'],
+    scores: [ {
+        label: 'Creative Quality', val: 8, color: '#00d4ff'
+    }
+
+    ,
+    {
+    label: 'Audience Match', val: 9, color: '#7c3aff'
+}
+
+,
+{
+label: 'Offer Strength', val: 8, color: '#00ff88'
+}
+
+],
+extra: `### Top CTR Killers (and Fixes) **Problem: Weak Visual** Fix: Use faces,
+motion,
+high contrast. Human faces increase CTR by 35%. **Problem: Generic CTA** Fix: Replace "Learn More" with action-specific CTAs: - "Claim Your Free Trial" →+24% CTR - "Get My Plan" →+31% CTR - "See Pricing" →+18% CTR **Problem: Audience Mismatch** Fix: Create a custom audience matrix — cold/warm/hot — and write separate ads for each. **Problem: Ad Fatigue** Fix: Rotate creatives every 7–10 days. Frequency>3.5=performance drop.`
+}
+
+,
+}
+}
+}
+
+;
+
+const RESPONSES= {
+
+    // HEADLINES & COPY
+    'headline|copy|title|tagline|writing': ()=>({
+        title: '✦ High-Converting Headline Framework',
+        content: `## ✦ Headline & Copy Masterclass Your headline is responsible for **73% of your ad's success or failure.**
+
+        ### The Formula That Works Every Time <div class="kv" ><span class="kv-label" >FORMULA 1:</span><span class="kv-val" >[Number] + [Outcome] + [Timeframe] → "Get 50 Leads in 7 Days" </span></div> <div class="kv" ><span class="kv-label" >FORMULA 2:</span><span class="kv-val" >[Pain Acknowledge] + [Solution] → "Tired of Wasted Ad Spend? Here's the Fix" </span></div> <div class="kv" ><span class="kv-label" >FORMULA 3:</span><span class="kv-val" >[Social Proof] + [Desire] → "10,000 Brands Use This to Scale Profitably" </span></div> <div class="kv" ><span class="kv-label" >FORMULA 4:</span><span class="kv-val" >[Fear] + [Relief] → "Don't Lose Another Customer — Automate Retention" </span></div> <div class="kv" ><span class="kv-label" >FORMULA 5:</span><span class="kv-val" >[Curiosity Gap] → "The Ad Strategy Your Competitors Don't Know About" </span></div> <hr/> <h3>⚡ LIVE EXAMPLE: SaaS Product</h3> <div class="ad-preview" > <div class="ad-preview-header" ><span class="ad-preview-platform" >📸 Instagram · Story</span><span style="font-size:10px;color:#00ff88;font-family:'JetBrains Mono',monospace" >HIGH PERFORMER</span></div> <div class="ad-preview-body" > <div class="ad-visual" >[ Bold lifestyle visual — person looking relieved at laptop]</div> <div class="ad-headline" >Stop Losing Clients to Slow Follow-Up</div> <div class="ad-sub" >AutoClose turns every lead into a booked call — in under 90 seconds. No manual effort. No missed deals.</div> <div class="ad-cta" >Start Free Trial →</div> </div> </div> <h3>📊 PERFORMANCE SCORES</h3> <div class="score-row" ><span class="score-label" >Predicted Performance</span><div class="score-bar" ><div class="score-fill" style="width:90%;background:linear-gradient(90deg,#00d4ff,#7c3aff)" ></div></div><span class="score-num" >9/10</span></div> <div class="score-row" ><span class="score-label" >Emotional Impact</span><div class="score-bar" ><div class="score-fill" style="width:85%;background:linear-gradient(90deg,#7c3aff,#ff3a6e)" ></div></div><span class="score-num" >8.5/10</span></div> <div class="score-row" ><span class="score-label" >Clarity Score</span><div class="score-bar" ><div class="score-fill" style="width:92%;background:linear-gradient(90deg,#00ff88,#00d4ff)" ></div></div><span class="score-num" >9.2/10</span></div>`,
+        chips: ['Curiosity', 'Pain Point', 'FOMO', 'Social Proof', 'Urgency']
+    }),
+
+// INSTAGRAM
+'instagram|ig|reel|story|stories': ()=>({
+    title: '📸 Instagram Ad Strategy 2025',
+    content: `## 📸 Instagram Ads: 2025 Playbook Instagram is now a **video-first, AI-optimized** platform. Static images are losing ground fast. ### Top Performing Formats (2025 Data) <div class="bar-chart" style="margin:10px 0" > <div class="bar-item" ><div class="bar-meta" ><span>Reels Ads</span><span>5.8% CTR</span></div><div class="bar-track" ><div class="bar-fill" style="width:97%;background:linear-gradient(90deg,#ff3a6e,#7c3aff)" ></div></div></div> <div class="bar-item" ><div class="bar-meta" ><span>Story Ads</span><span>5.2% CTR</span></div><div class="bar-track" ><div class="bar-fill" style="width:87%;background:linear-gradient(90deg,#7c3aff,#00d4ff)" ></div></div></div> <div class="bar-item" ><div class="bar-meta" ><span>Carousel</span><span>3.9% CTR</span></div><div class="bar-track" ><div class="bar-fill" style="width:65%;background:linear-gradient(90deg,#00d4ff,#00ff88)" ></div></div></div> <div class="bar-item" ><div class="bar-meta" ><span>Static Image</span><span>1.8% CTR</span></div><div class="bar-track" ><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#ffd700,#ff3a6e)" ></div></div></div> </div> <hr/> <h3>🎯 WINNING INSTAGRAM AD FORMULA</h3> <div class="kv" ><span class="kv-label" >HOOK (0-3s):</span><span class="kv-val" >Visually disruptive — unexpected color, motion, or face</span></div> <div class="kv" ><span class="kv-label" >BUILD (3-12s):</span><span class="kv-val" >Problem → Agitation → Solution</span></div> <div class="kv" ><span class="kv-label" >CTA (12-15s):</span><span class="kv-val" >Single clear action with urgency</span></div> <hr/> <h3>🔥 2025 INSTAGRAM TRENDS</h3> <p>• <strong>UGC-style ads</strong> outperform polished ads by 4x — raw=authentic=trusted</p> <p>• <strong>Text-on-screen</strong> in first 2 seconds increases watch time by 62%</p> <p>• <strong>AI-generated B-roll</strong> is now mainstream — use Runway ML or Pika Labs</p> <p>• <strong>Collab posts</strong> with micro-influencers (10K–100K) getting 3x organic reach boost</p> <p>• <strong>Broadcast Channels</strong> emerging as warm retargeting goldmine</p>`,
+    chips: ['Reels First', 'UGC Style', 'Hook Formula', 'Story Ads', 'AI Visual']
+}),
+
+// FACEBOOK
+'facebook|fb|meta': ()=>({
+    title: '👥 Facebook Ads Mastery',
+    content: `## 👥 Facebook Ads: The 2025 Meta Playbook Despite rumors, Facebook Ads still deliver the **highest volume of conversions** for most businesses — especially 35+ audiences. ### Why Facebook Still Wins <div class="kv" ><span class="kv-label" >AUDIENCE:</span><span class="kv-val" >3.07 billion users — deepest behavioral data of any platform</span></div> <div class="kv" ><span class="kv-label" >BEST FOR:</span><span class="kv-val" >Lead gen, ecommerce, app installs, retargeting</span></div> <div class="kv" ><span class="kv-label" >AVG CPC:</span><span class="kv-val" >$0.97 (one of the lowest among major platforms)</span></div> <div class="kv" ><span class="kv-label" >AVG CTR:</span><span class="kv-val" >1.9% across industries</span></div> <hr/> <h3>🧠 AUDIENCE STRATEGY (2025)</h3> <p><strong>Cold Traffic:</strong> Broad audiences (M25–55 + interest stacking) now outperform narrow targeting after iOS 17 signal loss</p> <p><strong>Warm Traffic:</strong> Video viewers (50%+ watched) + page engagers within 30 days</p> <p><strong>Hot Traffic:</strong> Website visitors, add-to-cart, and customer LTV lookalikes</p> <hr/> <h3>📐 CAMPAIGN STRUCTURE THAT WORKS</h3> <div class="funnel" > <div class="funnel-step" ><span style="color:#00d4ff;font-size:14px" >🌐</span><span class="funnel-label" >CBO Campaign</span><span class="funnel-val" >$50/day min</span></div> <div class="funnel-step" ><span style="color:#7c3aff;font-size:14px" >🎯</span><span class="funnel-label" >3 Ad Sets (Cold/Warm/Hot)</span><span class="funnel-val" >Auto budget</span></div> <div class="funnel-step" ><span style="color:#ff3a6e;font-size:14px" >✨</span><span class="funnel-label" >3-5 Creatives per Set</span><span class="funnel-val" >A/B rotation</span></div> </div> <hr/> <h3>🚫 WHAT KILLS FACEBOOK ADS</h3> <p>• Editing active campaigns (resets learning phase — never do this)</p> <p>• Frequency > 3.5 without creative refresh</p> <p>• Narrow audiences under 100K people</p> <p>• Weak landing page (ad gets credit for sale, page closes it)</p>`,
+    chips: ['CBO Structure', 'Broad Targeting', 'Creative Rotation', 'Retargeting', 'Lookalike']
+}),
+
+// LINKEDIN
+'linkedin|b2b|professional|business': ()=>({
+    title: '💼 LinkedIn Ads: B2B Domination',
+    content: `## 💼 LinkedIn Ads: The B2B Revenue Machine LinkedIn is the **most expensive** ad platform — and also the **highest quality** for B2B. Average CPC: $5–$12. But conversion quality is 3x higher. ### When LinkedIn Makes Sense <div class="kv" ><span class="kv-label" >IDEAL FOR:</span><span class="kv-val" >SaaS, consulting, recruiting, professional services, enterprise sales</span></div> <div class="kv" ><span class="kv-label" >ACV SWEET SPOT:</span><span class="kv-val" >Products/services $5, 000+ ACV — lower and the math doesn't work</span></div>
+ <div class="kv" ><span class="kv-label" >BEST FORMAT:</span><span class="kv-val" >Thought Leadership Ads + Lead Gen Forms</span></div> <div class="kv" ><span class="kv-label" >AVG CTR:</span><span class="kv-val" >0.4–0.6% (lower but higher intent)</span></div> <hr/> <h3>✦ LINKEDIN AD CREATIVE FORMULA</h3> <div class="ad-preview" > <div class="ad-preview-header" ><span class="ad-preview-platform" >💼 LinkedIn · Sponsored</span></div> <div class="ad-preview-body" > <div class="ad-headline" >We helped 47 SaaS companies reduce churn by 40% — here's the framework</div>
+ <div class="ad-sub" >Most SaaS founders focus on acquisition. The real money is in retention. Download our free Churn Prevention Playbook — used by Shopify, HubSpot, and 45 others.</div> <div class="ad-cta" >Download Free →</div> </div> </div> <h3>📊 PERFORMANCE PREDICTION</h3> <div class="score-row" ><span class="score-label" >Credibility Score</span><div class="score-bar" ><div class="score-fill" style="width:88%;background:linear-gradient(90deg,#00d4ff,#00ff88)" ></div></div><span class="score-num" >8.8/10</span></div> <div class="score-row" ><span class="score-label" >Lead Quality</span><div class="score-bar" ><div class="score-fill" style="width:92%;background:linear-gradient(90deg,#7c3aff,#00d4ff)" ></div></div><span class="score-num" >9.2/10</span></div> <div class="score-row" ><span class="score-label" >Conv. Likelihood</span><div class="score-bar" ><div class="score-fill" style="width:75%;background:linear-gradient(90deg,#00ff88,#7c3aff)" ></div></div><span class="score-num" >7.5/10</span></div>`,
+    chips: ['Thought Leadership', 'Lead Gen Forms', 'Retargeting', 'Account Targeting', 'High ACV']
+}),
+
+// GOOGLE ADS
+'google|search|ppc|sem|keyword|seo': ()=>({
+    title: '🔍 Google Ads Strategy',
+    content: `## 🔍 Google Ads: Search Intent Mastery Google Ads is unique — you're capturing **existing demand**, not creating it. If someone' s searching for your product, you just need to win the auction. ### The Keyword Hierarchy <div class="kv" ><span class="kv-label" >TIER 1:</span><span class="kv-val" >Exact match branded + competitor keywords (highest intent)</span></div> <div class="kv" ><span class="kv-label" >TIER 2:</span><span class="kv-val" >Exact/phrase match product keywords (strong intent)</span></div> <div class="kv" ><span class="kv-label" >TIER 3:</span><span class="kv-val" >Broad match problem-aware keywords (discovery)</span></div> <hr/> <h3>✦ HIGH-CONVERTING AD STRUCTURE</h3> <div class="ad-preview" > <div class="ad-preview-header" ><span class="ad-preview-platform" >🔍 Google Search Ad</span><span style="font-size:10px;color:#ffd700;font-family:'JetBrains Mono',monospace" >AD QUALITY: 9/10</span></div> <div class="ad-preview-body" > <div style="font-size:11px;color:#00d4ff;font-family:'JetBrains Mono',monospace;margin-bottom:6px" >yourapp.com/free-trial</div> <div class="ad-headline" >Project Management Software — Free 14-Day Trial</div> <div class="ad-sub" >Trusted by 50, 000+ teams. Reduce meetings by 40%. Setup in 5 minutes. No credit card required.</div> </div> </div> <hr/> <h3>🏆 QUALITY SCORE BOOSTERS</h3> <p>• CTR history (aim for > 5% in your niche)</p> <p>• <strong>Keyword → Ad Copy → Landing Page</strong> must all match</p> <p>• Landing page load speed (every 1s delay=7% conv. drop)</p> <p>• Use all ad extensions: sitelinks, callouts, structured snippets</p> <h3>💡 BIDDING STRATEGY IN 2025</h3> <p>• Start with <strong>Maximize Conversions</strong> (let Google learn)</p> <p>• After 30+ conversions → switch to <strong>Target ROAS</strong></p> <p>• Never use Enhanced CPC for cold campaigns</p>`,
+    chips: ['Exact Match', 'Quality Score', 'ROAS Bidding', 'Extensions', 'Landing Page']
+}),
+
+// URGENCY ADS
+'urgency|scarcity|limited|deadline|hurry|fast': ()=>({
+    title: '⏰ Urgency Ad Framework',
+    content: `## ⏰ Urgency Marketing: The Psychology & Playbook **Urgency is the #1 conversion lever** — but fake urgency destroys trust. Here's how to do it ethically and effectively.
+
+    ### The 3 Types of Real Urgency <div class="kv" ><span class="kv-label" >TIME-BASED:</span><span class="kv-val" >Offer expires at midnight / Sale ends Sunday</span></div> <div class="kv" ><span class="kv-label" >QUANTITY-BASED:</span><span class="kv-val" >Only 12 spots left / 3 units in stock</span></div> <div class="kv" ><span class="kv-label" >ACCESS-BASED:</span><span class="kv-val" >Founding member pricing closes Friday</span></div> <hr/> <h3>⚡ URGENCY AD CREATIVE</h3> <div class="ad-preview" > <div class="ad-preview-header" ><span class="ad-preview-platform" >📸 Instagram · Feed</span><span style="font-size:10px;color:#ff3a6e;font-family:'JetBrains Mono',monospace" >🔥 URGENCY</span></div> <div class="ad-preview-body" > <div class="ad-visual" style="background:linear-gradient(135deg,#2a0f1a,#1a0a2e);color:#ff3a6e;border-color:#ff3a6e44" >⏰ 48 HOURS REMAINING — FOUNDING PRICE</div> <div class="ad-headline" >Lock In 60% Off — Before Friday</div> <div class="ad-sub" >After 847 signups, we're closing founding member pricing at midnight Friday. After that, price returns to $97/mo. Lock in $37/mo — forever.</div>
+ <div class="ad-cta" >Claim My Spot →</div> </div> </div> <h3>📊 URGENCY PERFORMANCE SCORES</h3> <div class="score-row" ><span class="score-label" >FOMO Score</span><div class="score-bar" ><div class="score-fill" style="width:95%;background:linear-gradient(90deg,#ff3a6e,#ffd700)" ></div></div><span class="score-num" >9.5/10</span></div> <div class="score-row" ><span class="score-label" >Conv. Likelihood</span><div class="score-bar" ><div class="score-fill" style="width:88%;background:linear-gradient(90deg,#7c3aff,#ff3a6e)" ></div></div><span class="score-num" >8.8/10</span></div> <div class="score-row" ><span class="score-label" >Trust Level</span><div class="score-bar" ><div class="score-fill" style="width:75%;background:linear-gradient(90deg,#00d4ff,#00ff88)" ></div></div><span class="score-num" >7.5/10</span></div>`,
+    chips: ['FOMO', 'Scarcity', 'Deadline', 'Founding Price', 'Flash Sale']
+}),
+
+// RETARGETING
+'retarget|retargeting|remarketing|pixel|warm audience': ()=>({
+    title: '🎯 Retargeting Strategy',
+    content: `## 🎯 Retargeting: Converting Warm Traffic People who've already visited your site are **5–10x more likely to convert.** Retargeting is the most underutilized high-ROI strategy.
+
+    ### The Retargeting Ladder <div class="funnel" > <div class="funnel-step" ><span style="color:#00d4ff;font-size:14px" >👁</span><span class="funnel-label" >Ad Viewers (25%+ video)</span><span class="funnel-val" >Soft content</span><span class="funnel-pct" >Cold</span></div> <div class="funnel-step" ><span style="color:#7c3aff;font-size:14px" >🖱</span><span class="funnel-label" >Website Visitors (All Pages)</span><span class="funnel-val" >Problem-aware</span><span class="funnel-pct" >Warm</span></div> <div class="funnel-step" ><span style="color:#ffd700;font-size:14px" >📄</span><span class="funnel-label" >Key Page Visitors (Pricing/Product)</span><span class="funnel-val" >High intent</span><span class="funnel-pct" >Hot</span></div> <div class="funnel-step" ><span style="color:#ff3a6e;font-size:14px" >🛒</span><span class="funnel-label" >Cart/Checkout Abandoners</span><span class="funnel-val" >Direct offer</span><span class="funnel-pct" >Hottest</span></div> </div> <hr/> <h3>🔥 RETARGETING AD FORMULAS</h3> <div class="kv" ><span class="kv-label" >CART ABANDON:</span><span class="kv-val" >"You left something behind — here's 10% off to finish" </span></div> <div class="kv" ><span class="kv-label" >PRICING PAGE:</span><span class="kv-val" >"Still comparing options? Here's what makes us different" </span></div> <div class="kv" ><span class="kv-label" >BLOG READER:</span><span class="kv-val" >"You read about [topic] — here's the tool that solves it" </span></div> <h3>⏱ RETARGETING WINDOWS (Optimal)</h3> <p>• <strong>1–3 days:</strong> Highest intent — direct offer, urgency</p> <p>• <strong>4–14 days:</strong> Social proof — testimonials, case studies</p> <p>• <strong>15–30 days:</strong> Objection handling — FAQ-style ads</p> <p>• <strong>31–90 days:</strong> Brand recall — thought leadership, value content</p>`,
+    chips: ['Cart Abandoners', 'Warm Traffic', 'Pixel Setup', 'Custom Audiences', 'Exclusions']
+}),
+
+// CPM / COST REDUCTION
+'cpm|cpc|cost|expensive|budget|reduce|lower|cheap': ()=>({
+    title: '📉 Reducing Ad Costs',
+    content: `## 📉 Cutting Ad Costs Without Cutting Results Rising CPMs frustrate every marketer. Here's the systematic approach to reducing costs while maintaining (or improving) ROAS.
+
+    ### The Cost Equation <div class="kv" ><span class="kv-label" >CPM=</span><span class="kv-val" >Audience Competition × Ad Relevance Score ÷ Delivery Rate</span></div> <div class="kv" ><span class="kv-label" >CPC=</span><span class="kv-val" >CPM ÷ (CTR × 10)</span></div> <div class="kv" ><span class="kv-label" >CPA=</span><span class="kv-val" >CPC ÷ Landing Page CVR</span></div> <hr/> <h3>🛠 THE 5 CPM REDUCERS</h3> <p><strong>1. Broaden Your Audience</strong> — Narrow audiences ($5 CPM premium). Go broad + let AI optimize.</p> <p><strong>2. Improve Relevance Score</strong> — A score jump from 4→7 can cut CPM by 40%.</p> <p><strong>3. Test New Placements</strong> — Reels and Audience Network often have 30–60% lower CPMs than Feed.</p> <p><strong>4. Time Your Budget</strong> — Schedule ads during off-peak hours (11pm–6am can be 25% cheaper).</p> <p><strong>5. Use Creative Variety</strong> — 3+ creatives per ad set reduces overlap and lowers auction cost.</p> <hr/> <h3>📊 COST BENCHMARKS 2025</h3> <div class="metric-row" ><span class="metric-name" >Facebook Feed CPM</span><span class="metric-value neutral" >$9–$14</span></div> <div class="metric-row" ><span class="metric-name" >Instagram Reels CPM</span><span class="metric-value up" >$4–$8</span></div> <div class="metric-row" ><span class="metric-name" >TikTok CPM</span><span class="metric-value up" >$3–$7</span></div> <div class="metric-row" ><span class="metric-name" >LinkedIn CPM</span><span class="metric-value down" >$30–$60</span></div> <div class="metric-row" ><span class="metric-name" >Google Display CPM</span><span class="metric-value up" >$2–$5</span></div>`,
+    chips: ['Broad Audiences', 'Relevance Score', 'Creative Rotation', 'Off-Peak Bidding', 'Placement Mix']
+}),
+
+// TRENDS 2025
+'trend|2025|future|predict|upcoming|next|ai ad|new': ()=>({
+    title: '🔮 Ad Trends 2025–2026',
+    content: `## 🔮 Ad Intelligence Report: 2025–2026 Based on platform algorithm shifts, consumer behavior data, and creative performance signals, here are the forces reshaping advertising. ### TREND 1: AI-Generated Creative at Scale <p>Brands using AI for creative production are running <strong>10x more test variations</strong> at 1/5th the cost. The edge goes to those who test faster, not spend more.</p> ### TREND 2: UGC > Production Quality <p>Authentic, rough-edge content is outperforming polished ads by <strong>3.8x on Meta</strong>. The "anti-ad" aesthetic (phone camera, raw audio, real people) is the highest performer.</p> ### TREND 3: Conversational Ads <p>Instagram DM Ads and WhatsApp click-to-chat ads are rising fast. <strong>Response rate: 35–60%</strong> vs 2–3% for landing pages.</p> ### TREND 4: Short-Form Video Dominance <div class="bar-chart" style="margin:10px 0" > <div class="bar-item" ><div class="bar-meta" ><span>15s Reels/TikTok</span><span>Highest</span></div><div class="bar-track" ><div class="bar-fill" style="width:95%;background:linear-gradient(90deg,#ff3a6e,#7c3aff)" ></div></div></div> <div class="bar-item" ><div class="bar-meta" ><span>30s Video</span><span>High</span></div><div class="bar-track" ><div class="bar-fill" style="width:72%;background:linear-gradient(90deg,#7c3aff,#00d4ff)" ></div></div></div> <div class="bar-item" ><div class="bar-meta" ><span>60s+ Video</span><span>Medium</span></div><div class="bar-track" ><div class="bar-fill" style="width:45%;background:linear-gradient(90deg,#00d4ff,#00ff88)" ></div></div></div> <div class="bar-item" ><div class="bar-meta" ><span>Static Image</span><span>Declining</span></div><div class="bar-track" ><div class="bar-fill" style="width:22%;background:linear-gradient(90deg,#ffd700,#ff3a6e)" ></div></div></div> </div> ### TREND 5: First-Party Data=Competitive Moat <p>Post-cookie world is here. Brands with CRM lists, email sequences, and pixel data are paying <strong>60% less per conversion</strong> than cold-audience advertisers.</p> ### TREND 6: Creator Partnerships > Celebrity <p>Micro-influencers (10K–100K) driving <strong>4x higher engagement</strong> and 60% lower cost per conversion vs macro-influencers.</p>`,
+    chips: ['AI Creative', 'UGC Style', 'Conversational Ads', 'Short-Form Video', 'First-Party Data']
+}),
+
+// GENERATE AD
+'generate|create|make|write|build ad|creative': ()=>({
+    title: '✨ Complete Ad Creative Generated',
+    content: `## ✨ AI-Generated Ad Creative I've built a complete, platform-optimized ad creative with performance analysis.
+
+    <div class="ad-preview" > <div class="ad-preview-header" ><span class="ad-preview-platform" >📸 Instagram · Reels + Feed</span><span style="font-size:10px;color:#00ff88;font-family:'JetBrains Mono',monospace" >✦ HIGH PERFORMER</span></div> <div class="ad-preview-body" > <div class="ad-visual" style="background:linear-gradient(135deg,#0f1a35,#1a0f35);border-color:#7c3aff44;color:#7c3aff" >[ Dark gradient bg · Bold centered typography · Product close-up]</div> <div class="ad-headline" >Your Competitors Are Already Using This</div> <div class="ad-sub" >The AI tool that writes, schedules, and optimizes your ads — while you sleep. Join 12, 000+ brands scaling profitably.</div> <div class="ad-cta" >Start Free Today →</div> </div> </div> <hr/> <h3>✏️ HEADLINE VARIATIONS</h3> <ol> <li>Stop Writing Ads Manually — Let AI Do It</li> <li>12, 000 Brands Can't Be Wrong — Try It Free</li>
+ <li>The Ad Tool That Pays for Itself in Week 1</li> <li>Your Ad Performance. On Autopilot.</li> <li>What If Your Ads Wrote Themselves?</li> </ol> <h3>🔁 CTA VARIATIONS</h3> <ol> <li>Start Free Today → (conversion-focused)</li> <li>See How It Works → (curiosity-focused)</li> <li>Claim My Free Trial → (ownership-focused)</li> </ol> <hr/> <h3>📊 PERFORMANCE ANALYSIS</h3> <div class="score-row" ><span class="score-label" >Predicted Performance</span><div class="score-bar" ><div class="score-fill" style="width:87%;background:linear-gradient(90deg,#00d4ff,#7c3aff)" ></div></div><span class="score-num" >8.7/10</span></div> <div class="score-row" ><span class="score-label" >Emotional Impact</span><div class="score-bar" ><div class="score-fill" style="width:82%;background:linear-gradient(90deg,#7c3aff,#ff3a6e)" ></div></div><span class="score-num" >8.2/10</span></div> <div class="score-row" ><span class="score-label" >Clarity Score</span><div class="score-bar" ><div class="score-fill" style="width:90%;background:linear-gradient(90deg,#00ff88,#00d4ff)" ></div></div><span class="score-num" >9.0/10</span></div> <div class="score-row" ><span class="score-label" >CTA Strength</span><div class="score-bar" ><div class="score-fill" style="width:85%;background:linear-gradient(90deg,#ffd700,#ff3a6e)" ></div></div><span class="score-num" >8.5/10</span></div> <div class="kv" style="margin-top:10px" ><span class="kv-label" >STRATEGY:</span><span class="kv-val" >Social proof + Competitor anxiety + Ease of adoption</span></div>`,
+    chips: ['Curiosity Gap', 'Social Proof', 'Urgency', 'FOMO', 'Benefits-Led']
+}),
+
+// CTA
+'cta|call to action|button|click|action': ()=>({
+    title: '🎯 CTA Optimization Engine',
+    content: `## 🎯 CTA Science: What Actually Makes People Click CTAs are where most advertisers leave money on the table. The right CTA can increase CTR by 30–90%. ### The CTA Psychology Framework <div class="kv" ><span class="kv-label" >PRINCIPLE 1:</span><span class="kv-val" >Specificity beats generality — "Get My Free Report" vs "Learn More" </span></div> <div class="kv" ><span class="kv-label" >PRINCIPLE 2:</span><span class="kv-val" >First person outperforms second person — "Start My Trial" vs "Start Your Trial" </span></div> <div class="kv" ><span class="kv-label" >PRINCIPLE 3:</span><span class="kv-val" >Value statement in CTA — "Download Free Guide" not just "Download" </span></div> <div class="kv" ><span class="kv-label" >PRINCIPLE 4:</span><span class="kv-val" >Reduce friction words — "Explore" and "Discover" underperform "Get" and "Start" </span></div> <hr/> <h3>🏆 CTR-RANKED CTA LIST</h3> <div class="bar-chart" style="margin:10px 0" > <div class="bar-item" ><div class="bar-meta" ><span>"Claim My Free Trial" </span><span>+91% vs baseline</span></div><div class="bar-track" ><div class="bar-fill" style="width:95%;background:linear-gradient(90deg,#00ff88,#00d4ff)" ></div></div></div> <div class="bar-item" ><div class="bar-meta" ><span>"Get Instant Access" </span><span>+67%</span></div><div class="bar-track" ><div class="bar-fill" style="width:78%;background:linear-gradient(90deg,#00d4ff,#7c3aff)" ></div></div></div> <div class="bar-item" ><div class="bar-meta" ><span>"Start Free Today" </span><span>+54%</span></div><div class="bar-track" ><div class="bar-fill" style="width:65%;background:linear-gradient(90deg,#7c3aff,#ff3a6e)" ></div></div></div> <div class="bar-item" ><div class="bar-meta" ><span>"See How It Works" </span><span>+38%</span></div><div class="bar-track" ><div class="bar-fill" style="width:49%;background:linear-gradient(90deg,#ffd700,#ff3a6e)" ></div></div></div> <div class="bar-item" ><div class="bar-meta" ><span>"Learn More"(baseline)</span><span>0%</span></div><div class="bar-track" ><div class="bar-fill" style="width:15%;background:#5a6480" ></div></div></div> </div> <h3>📐 CTA BY FUNNEL STAGE</h3> <div class="kv" ><span class="kv-label" >AWARENESS:</span><span class="kv-val" >"Watch How It Works" · "See the Demo" · "Explore Features" </span></div> <div class="kv" ><span class="kv-label" >CONSIDERATION:</span><span class="kv-val" >"Compare Plans" · "Read Case Studies" · "Talk to Sales" </span></div> <div class="kv" ><span class="kv-label" >DECISION:</span><span class="kv-val" >"Start Free Trial" · "Claim 50% Off" · "Book My Spot" </span></div>`,
+    chips: ['First Person', 'Specificity', 'Funnel Stage', 'A/B Test', 'Action Words']
+}),
+
+// DEFAULT
+'default': ()=>({
+    title: '⚡ AdGen AI Response',
+    content: `## ⚡ Marketing Intelligence I'm **AdGen AI** — your dedicated advertising strategy engine. I have deep expertise across:
+
+    <div class="chips" > <span class="chip cool" >Ad Copywriting</span> <span class="chip cool" >Creative Strategy</span> <span class="chip green" >Performance Analysis</span> <span class="chip hot" >Platform Optimization</span> <span class="chip cool" >Audience Targeting</span> <span class="chip hot" >Trend Forecasting</span> <span class="chip green" >Budget Strategy</span> <span class="chip cool" >A/B Testing</span> </div> <hr/> ### What I Can Help You With Right Now <div class="kv" ><span class="kv-label" >🎯 CREATIVES:</span><span class="kv-val" >Generate complete ad copy, headlines, CTAs for any platform</span></div> <div class="kv" ><span class="kv-label" >📊 STRATEGY:</span><span class="kv-val" >Campaign structure, budget allocation, audience targeting</span></div> <div class="kv" ><span class="kv-label" >🔮 PREDICTIONS:</span><span class="kv-val" >Ad trend forecasting, performance scoring, funnel analysis</span></div> <div class="kv" ><span class="kv-label" >💡 ADVICE:</span><span class="kv-val" >Platform-specific best practices, creative psychology, optimization</span></div> <hr/> Try asking me something specific like: - *"Write an Instagram ad for my fitness app" * - *"How do I reduce my Facebook CPM?" * - *"Predict which ad format will dominate in 2025" * - *"Generate 5 headline variations for a SaaS product" * The more specific you are, the more powerful my output.`,
+    chips: ['Ask Anything', 'Generate Ad', 'Platform Strategy', 'Budget Help']
+})
+}
+
+;
+
+// ─── MATCHING ENGINE ──────────────────────────────────────────────────────────
+function getResponse(query) {
+    const q=query.toLowerCase();
+
+    for (const [pattern, fn] of Object.entries(RESPONSES)) {
+        if (pattern==='default') continue;
+        const keywords=pattern.split('|');
+        if (keywords.some(k=> q.includes(k))) return fn();
+    }
+
+    return RESPONSES['default']();
+}
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let context='general';
+let isTyping=false;
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+window.onload=()=> {
+    const welcome=document.getElementById('welcome');
+    welcome.innerHTML=` <h2>⚡ Welcome to AdGen AI 2.0</h2><p>I'm your <strong>Intelligent Marketing Strategy Agent</strong> — built to answer every question about advertising, generate high-converting creatives, and predict ad performance.</p>
+ <hr/><div class="kv"><span class="kv-label">EXPERTISE: </span><span class="kv-val" >Meta · Google · LinkedIn · TikTok · Strategy · Copy · Creative</span></div> <div class="kv" ><span class="kv-label" >CAPABILITIES:</span><span class="kv-val" >Ad Generation · Performance Scoring · Trend Prediction · Budget Strategy</span></div> <div class="kv" ><span class="kv-label" >STATUS:</span><span class="kv-val" style="color:#00ff88" >● Online — All Systems Active</span></div> <hr/> <p>What are we working on today? Ask me anything about ads, or use the quick actions below to get started instantly.</p> <div class="chips" > <span class="chip cool" >No API Key Needed</span> <span class="chip green" >Always Available</span> <span class="chip hot" >Marketing Expert</span> </div> `;
+
+    // auto-grow textarea
+    const ta=document.getElementById('chatInput');
+
+    ta.addEventListener('input', ()=> {
+            ta.style.height='auto';
+            ta.style.height=Math.min(ta.scrollHeight, 140) + 'px';
+        });
+
+    ta.addEventListener('keydown', e=> {
+            if (e.key==='Enter' && !e.shiftKey) {
+                e.preventDefault(); sendMessage();
+            }
+        });
+
+    // animate sidebar stats
+    animateStats();
+}
+
+;
+
+function animateStats() {
+    setInterval(()=> {
+            const ctrs=['2.1%', '2.4%', '2.7%', '2.3%', '2.8%'];
+            const cpcs=['$1.6', '$1.8', '$2.1', '$1.9', '$2.3'];
+            document.getElementById('s1').textContent=ctrs[Math.floor(Math.random()*ctrs.length)];
+            document.getElementById('s2').textContent=cpcs[Math.floor(Math.random()*cpcs.length)];
+        }
+
+        , 4000);
+}
+
+// ─── SEND MESSAGE ─────────────────────────────────────────────────────────────
+function sendMessage(customText) {
+    const ta=document.getElementById('chatInput');
+    const text=customText || ta.value.trim();
+    if ( !text || isTyping) return;
+
+    ta.value='';
+    ta.style.height='auto';
+    addMessage('user', text);
+
+    isTyping=true;
+    document.getElementById('sendBtn').disabled=true;
+    showTyping();
+
+    // Simulate AI thinking time (300–800ms for realism)
+    const delay=400+Math.random() * 500;
+
+    setTimeout(()=> {
+            removeTyping();
+            const resp=getResponse(text);
+            addAIMessage(resp);
+            isTyping=false;
+            document.getElementById('sendBtn').disabled=false;
+            updateViz();
+        }
+
+        , delay);
+}
+
+function quickAction(text) {
+    sendMessage(text);
+}
+
+// ─── MESSAGE RENDERING ────────────────────────────────────────────────────────
+function addMessage(role, text) {
+    const msgs=document.getElementById('messages');
+    const el=document.createElement('div');
+
+    el.className=`msg $ {
+        role
+    }
+
+    `;
+
+    el.innerHTML=` <div class="avatar ${role}">$ {
+        role==='user' ? 'U': 'AG'
+    }
+
+    </div><div class="bubble ${role}">$ {
+        role==='user' ? escHtml(text): text
+    }
+
+    </div>`;
+    msgs.appendChild(el);
+    scrollBottom();
+}
+
+function addAIMessage(resp) {
+    const msgs=document.getElementById('messages');
+    const el=document.createElement('div');
+    el.className='msg';
+
+    el.innerHTML=`<div class="avatar ai">AG</div><div class="bubble ai">$ {
+        resp.content
+    }
+
+    $ {
+        resp.chips ? renderChips(resp.chips): ''
+    }
+
+    </div>`;
+    msgs.appendChild(el);
+    scrollBottom();
+
+    // Animate score bars
+    setTimeout(()=> {
+            el.querySelectorAll('.score-fill').forEach(b=> {
+                    const w=b.style.width;
+                    b.style.width='0%';
+
+                    setTimeout(()=> {
+                            b.style.width=w;
+                        }
+
+                        , 50);
+                });
+
+            el.querySelectorAll('.bar-fill').forEach(b=> {
+                    const w=b.style.width;
+                    b.style.width='0%';
+
+                    setTimeout(()=> {
+                            b.style.width=w;
+                        }
+
+                        , 100);
+                });
+        }
+
+        , 50);
+}
+
+function renderChips(chips) {
+    if ( !chips?.length) return '';
+
+    return `<div class="chips" style="margin-top:14px">$ {
+        chips.map(c=> `<span class="chip cool" >$ {
+                c
+            }
+
+            </span>`).join('')
+    }
+
+    </div>`;
+}
+
+let typingEl=null;
+
+function showTyping() {
+    const msgs=document.getElementById('messages');
+    typingEl=document.createElement('div');
+    typingEl.className='msg';
+    typingEl.id='typing';
+    typingEl.innerHTML=`<div class="avatar ai">AG</div><div class="bubble ai"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+    msgs.appendChild(typingEl);
+    scrollBottom();
+}
+
+function removeTyping() {
+    document.getElementById('typing')?.remove();
+}
+
+function scrollBottom() {
+    const msgs=document.getElementById('messages');
+    msgs.scrollTop=msgs.scrollHeight;
+}
+
+function escHtml(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function clearChat() {
+    const msgs=document.getElementById('messages');
+    msgs.innerHTML='';
+    sendMessage('Hello, start fresh');
+}
+
+function setContext(ctx) {
+    context=ctx;
+    document.querySelectorAll('.sidebar-item').forEach(i=> i.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    const labels= {
+        general: 'General Advisor', instagram:'Instagram Ads', facebook:'Facebook Ads', linkedin:'LinkedIn Ads', google:'Google Ads'
+    }
+
+    ;
+
+    sendMessage(`Tell me about best practices for $ {
+            labels[ctx]
+        }
+
+        `);
+}
+
+// ─── VIZ PANEL UPDATES ────────────────────────────────────────────────────────
+function updateViz() {
+    // Slightly randomize sparkline heights for "live" feel
+    const bars=document.querySelectorAll('.spark-bar');
+
+    bars.forEach(b=> {
+            const cur=parseInt(b.style.height);
+            const newH=Math.max(10, Math.min(100, cur + (Math.random()-0.5)*15));
+            b.style.height=newH + '%';
+        });
+}
+
+</script></body></html>
